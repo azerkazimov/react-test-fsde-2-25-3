@@ -1,11 +1,13 @@
-import Main from "./pages/main/main"
+// import Main from "./pages/main/main"
+import Users from "./pages/users/users"
 
 function App() {
 
 
   return (
     <>
-      <Main context="Hello world"/>
+      {/* <Main /> */}
+      <Users />
     </> 
 
   )
