@@ -73,6 +73,7 @@ export default function Main() {
 
     return (
         <div>
+            <h1>Main Section</h1>
             <div>
                 <button onClick={increment}>+</button>
                 {/* 0, 1, 2, 3, 4, 5 */}

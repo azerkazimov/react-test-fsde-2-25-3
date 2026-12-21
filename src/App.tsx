@@ -1,16 +1,23 @@
-// import Main from "./pages/main/main"
-// import About from "./pages/about/about"
-import Users from "./pages/users/users"
+import { Routes, Route } from "react-router"
+import Main from "./pages/main/main"
+import Submain from "./pages/main/submain/submain"
+
+
 
 function App() {
 
 
   return (
     <>
-      {/* <Main /> */}
-      <Users />
-      {/* <About /> */}
-    </> 
+      <Routes>
+        <Route path="/" element={<Main />} />
+        <Route path="/submain" element={<Submain  />} />
+        {/* About ... */}
+
+        {/* Users ... */}
+
+      </Routes>
+    </>
 
   )
 }
