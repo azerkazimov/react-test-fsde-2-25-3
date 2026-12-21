@@ -1,5 +1,6 @@
 // import Main from "./pages/main/main"
-import Users from "./pages/users/users"
+import About from "./pages/about/about"
+// import Users from "./pages/users/users"
 
 function App() {
 
@@ -7,7 +8,8 @@ function App() {
   return (
     <>
       {/* <Main /> */}
-      <Users />
+      {/* <Users /> */}
+      <About />
     </> 
 
   )
