@@ -29,22 +29,39 @@ export interface UserProps {
 export default function Users() {
     // ...your state here const [] = useState<UserProps[]>([]);
     const [users, setUsers] = useState<UserProps[]>([])
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState(null)
 
 
     // ... fetch users here (use useEffect(()=>{}, []))
     // ... your code here
+
     useEffect(() => {
-        const fetchUsers = async () => {
-            const response = await fetch("https://jsonplaceholder.typicode.com/users")
-            const data = await response.json()
-            setUsers(data)
+        try {
+            const fetchUsers = async () => {
+                setLoading(true)
+                const response = await fetch("https://jsonplaceholder.typicode.com/users")
+                const data = await response.json()
+                setUsers(data)
+                setLoading(false)
+                if (!response.ok) {
+                    throw new Error("Failed to fetch users")
+                    setError(error)
+                }
+            }
+            fetchUsers()
+        } catch (error) {
+            console.log(error)
         }
-        fetchUsers()
     }, [])
 
     if (!users) {
         return <div>Not Found Users...</div>
     }
+
+    if (loading) return <div>Loading...</div>
+
+    if (error) return <div>Error: {error}</div>
 
 
     return (

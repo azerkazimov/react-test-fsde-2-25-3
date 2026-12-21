@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import Submain from "./submain/submain";
 
 export interface PostProps {
     id: number;
@@ -55,7 +56,6 @@ export default function Main() {
     const [posts, setPosts] = useState<PostProps[]>([]);
 
     useEffect(()=>{
-
         const fetchPost = async () => {
             const response = await fetch("https://jsonplaceholder.typicode.com/posts")
             const data = await response.json()
@@ -70,9 +70,6 @@ export default function Main() {
     if (!posts){
         return <div>Loading...</div>
     }
-
-
-
 
     return (
         <div>
@@ -123,6 +120,9 @@ export default function Main() {
                     ))
                 }
             </div>
+
+            <h1>Submain Section</h1>
+            <Submain posts={posts} />
 
 
         </div>
